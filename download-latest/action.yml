@@ -58,7 +58,7 @@ runs:
         fi
 
         latest=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "$DIR/" --delimiter / \
-          --query 'max(CommonPrefixes[].Prefix)' --output text)
+          --query 'max(CommonPrefixes[].Prefix || `[]`)' --output text)
         if [ "$latest" = "None" ]; then
           echo "No report found in $DIR"
           exit 0
