@@ -29,6 +29,7 @@ It handles timestamping of the reports and only uploads them if they changed.
 
 Storage layout:
 - Directory reports are uploaded to `<destinationDir>/<timestamp>/`.
+- Any existing `<destinationDir>/latest/` directory is removed when uploading a directory report.
 - File reports are uploaded as `<destinationDir>/latest.<ext>`, plus `<destinationDir>/<timestamp>.<ext>` if `keepAllVersions` is `true`.
 
 ## Download latest report

@@ -61,6 +61,9 @@ runs:
         tmp=$(mktemp -d)
 
         if [ "$IS_DIR" = "true" ]; then
+          # Remove the legacy latest/ folder
+          aws s3 rm --only-show-errors "$DEST/latest/" --recursive
+
           if [ "$SKIP_COMPARISON" != "true" ]; then
             latest=$(aws s3api list-objects-v2 --bucket "$BUCKET" --prefix "$DIR/" --delimiter / \
               --query 'max(CommonPrefixes[].Prefix)' --output text)
